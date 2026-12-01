@@ -25,7 +25,7 @@ async def main():
         await newmain(robot)
     else:
         # Make sure this matches the program number in the bottom right.
-        PROGRAM_NUMBER = 1
+        PROGRAM_NUMBER = 8
         await runsel(PROGRAM_NUMBER, robot)
 
 async def runsel(program_number, robot):
@@ -43,6 +43,8 @@ async def runsel(program_number, robot):
         await tree_elevator(robot)
     elif program_number==7:
         await rocky(robot)
+    elif program_number==8:
+        await Trident(robot)
 
 async def newmain(robot):
     sel = 1
@@ -62,6 +64,7 @@ async def newmain(robot):
                 sel = sel + 1
                 break
 
+# M01 drone
 async def lidar_scan(robot):
     await robot.drive_backward(75, speed = 40) 
     #await robot.turn_left(30, small_goal_diff=5)
@@ -85,6 +88,7 @@ async def lidar_scan(robot):
     #await robot.turn_right(35)
     #await robot.drive_forward(66)
 
+# M15 - biocentric architecture
 async def tractor(robot):
     #await motor.run_for_time(LEFT_ATTACHMENT, 200, 700)
     await robot.drive_forward(50, speed = 1100) #42
@@ -95,11 +99,13 @@ async def tractor(robot):
     #await motor.run_for_time(LEFT_ATTACHMENT, 500, 200)
     await runloop.sleep_ms(1000)
     await robot.drive_forward(5, speed = 1100)
+    await robot.drive_backward(2)
     await motor.run_for_time(LEFT_ATTACHMENT, 500, -110)
     await motor.run_for_time(LEFT_ATTACHMENT, 500, 110)
-    await robot.drive_backward(6, speed = 10)
+    await robot.drive_backward(6, speed = 5)
     await robot.drive_backward(60)
 
+# M08 - vine
 async def buzzcut(robot):
     await robot.drive_forward(29)
     await robot.turn_right(48)
@@ -133,8 +139,22 @@ async def popping_seeds(robot):
     motor.stop(LEFT_ATTACHMENT)
 
 async def tree_elevator(robot):
-    await robot.drive_forward(50, speed = 105)
+    await robot.drive_forward(25) #16
+    await robot.turn_right(50)
+    await robot.drive_forward(57)
+    await robot.turn_left(50)
+    await robot.drive_forward(8)
+    motor.run(RIGHT_ATTACHMENT, 750)
+    await robot.drive_forward(40)
+    motor.stop(RIGHT_ATTACHMENT)
+    wait_4_button(button.LEFT)
+    await robot.drive_backward(10)
+    await robot.turn_right(40)
+    await robot.drive_backward(80)
+   
+   
 
+# M12, M13, M06, M07, M11 - MEGA MISSION
 async def keystone(robot):
     await robot.drive_forward(45)
     await robot.turn_left(40)
@@ -171,10 +191,36 @@ async def keystone(robot):
     await robot.turn_left(30)
     await robot.drive_forward(40)
 
+# M03 - flip the rock
 async def rocky(robot):
-    await robot.drive_backward (22, speed=40)
+    await robot.drive_backward (24, speed=40)
     # wait_4_button(button.LEFT)
     await robot.drive_forward(40)
+
+# M04, M05 - lucky leaves and reaching roots
+async def Trident(robot):
+    await robot.drive_forward(78)#(73)
+    # wait_4_button(button.LEFT)
+    await robot.turn_left (40)
+    wait_4_button(button.LEFT)
+    await robot.drive_forward(9)
+    wait_4_button(button.LEFT)
+    await motor.run_for_degrees(LEFT_ATTACHMENT, 45, 300)
+    await robot.drive_backward(10)
+    await motor.run_for_degrees(LEFT_ATTACHMENT,-60,300)
+    wait_4_button(button.LEFT)
+    await robot.drive_backward(20)
+    await motor.run_for_degrees(LEFT_ATTACHMENT, 270, 300)
+    wait_4_button(button.LEFT)
+    await robot.drive_forward(27)
+    await robot.turn_right (40)
+    wait_4_button(button.LEFT)
+    await robot.drive_forward(10)
+    wait_4_button(button.LEFT)
+    await motor.run_for_degrees(RIGHT_ATTACHMENT,-270,1100)
+    wait_4_button(button.LEFT)
+    await robot.drive_backward(100, speed=100)
+
 
 def wait_4_button(b):
     while True:
