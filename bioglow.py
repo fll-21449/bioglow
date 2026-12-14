@@ -25,7 +25,7 @@ async def main():
         await newmain(robot)
     else:
         # Make sure this matches the program number in the bottom right.
-        PROGRAM_NUMBER = 6
+        PROGRAM_NUMBER = 2
         await runsel(PROGRAM_NUMBER, robot)
 
 async def runsel(program_number, robot):
@@ -34,20 +34,20 @@ async def runsel(program_number, robot):
     elif program_number == 2:
         await keystone(robot)
     elif program_number == 3:
-        await buzzcut(robot)
-    elif program_number == 4:
-        await lidar_scan(robot)
-    elif program_number == 5:
-        await popping_seeds(robot)
-    elif program_number == 6:
         await drawbridge(robot)
-    elif program_number==7:
+    elif program_number == 4:
         await rocky(robot)
-    elif program_number==8:
+    elif program_number == 5:
         await Trident_Jr(robot)
+    elif program_number == 6:
+        await lidar_scan(robot)
+    elif program_number==7:
+        await popping_seeds(robot)
+    elif program_number==8:
+        await buzzcut(robot)
 
 async def newmain(robot):
-    sel = 1
+    sel = 2
     # Infinite loop
     while True:
         # Show current selection
@@ -66,19 +66,20 @@ async def newmain(robot):
 
 # M01 drone
 async def lidar_scan(robot):
-    await robot.drive_backward(51)
-    await robot.drive_forward(27)
-    await robot.turn_right(110)
-    await robot.drive_forward(36)
+    await robot.drive_backward(65)
+    await robot.drive_forward(67) #27
+    #await robot.turn_right(110)
+    #await robot.drive_forward(36)
     #await robot.turn_left(60)
     #await robot.drive_backward(15)
     #await robot.turn_left(43.5)
     #await robot.drive_backward(8)
-    motor.run(LEFT_ATTACHMENT, -1100)
-    motor.run(RIGHT_ATTACHMENT, -1100)
+    #make sure one is negative, other is positive
+    #motor.run(LEFT_ATTACHMENT, 110)
+    #motor.run(RIGHT_ATTACHMENT, -110)
     #await motor.run_for_time(LEFT_ATTACHMENT, 500, -700)
     #await robot.turn_right(75)
-    await robot.drive_backward(80)
+    #await robot.drive_backward(80)
     #await robot.drive_forward(75) #80
     #wait_4_button(button.LEFT)
     #await robot.turn_right(5)
@@ -101,10 +102,10 @@ async def tractor(robot):
     await runloop.sleep_ms(1000)
     await robot.drive_forward(5, speed = 1100)
     await robot.drive_backward(2)
-    await motor.run_for_time(LEFT_ATTACHMENT, 500, -110)
-    await motor.run_for_time(LEFT_ATTACHMENT, 500, 110)
-    await robot.drive_backward(6, speed = 5)
-    await robot.drive_backward(60)
+    #await motor.run_for_time(LEFT_ATTACHMENT, 500, -110)
+    #await motor.run_for_time(LEFT_ATTACHMENT, 500, 110)
+    #await robot.drive_backward(6, speed = 5)
+    await robot.drive_backward(65)
 
 # M08 - vine
 async def buzzcut(robot):
@@ -144,16 +145,16 @@ async def drawbridge(robot):
     await robot.turn_right(50)
     await robot.drive_forward(57)
     await robot.turn_left(50)
-    await robot.drive_forward(8)
+    await robot.drive_forward(8) 
     motor.run(RIGHT_ATTACHMENT, 750)
-    await robot.drive_forward(40, speed = 50)
+    await robot.drive_forward(29, speed = 50) #25
     motor.stop(RIGHT_ATTACHMENT)
     motor.run(RIGHT_ATTACHMENT, -500)
     await runloop.sleep_ms(1000)
     await robot.drive_backward(10)
     motor.stop(RIGHT_ATTACHMENT)
     await robot.turn_right(40)
-    await robot.drive_backward(80)
+    await robot.drive_backward(90)
    
    
 
@@ -171,26 +172,29 @@ async def keystone(robot):
     await robot.drive_forward(30.2)
     await motor.run_for_time(LEFT_ATTACHMENT, 2000, 110)
     await motor.run_for_time(LEFT_ATTACHMENT, 1000, -110)
-    await robot.drive_backward(21.5)
+    await robot.drive_backward(23)
     await robot.turn_left(92)
-    await motor.run_for_time(LEFT_ATTACHMENT, 200, 110)
-    await robot.drive_forward(8)
-    await motor.run_for_time(LEFT_ATTACHMENT, 2000, 110)
+    await motor.run_for_time(LEFT_ATTACHMENT, 185, -110)
+    await robot.drive_forward(6)
+    await motor.run_for_time(LEFT_ATTACHMENT, 2000, 700)
     await robot.drive_backward(12) #12
+    motor.run_for_time(LEFT_ATTACHMENT, 1000, 110)
     await robot.turn_left(70)
-    await robot.drive_forward(38)
+    await robot.drive_forward(33)
     await robot.turn_right(120)
-    await robot.drive_forward(23, speed = 20)
-    await robot.drive_backward(22) #20
+    await robot.simple_drive_forward(27, speed = 20)
+    await robot.drive_backward(21) #20
     motor.run_for_time(LEFT_ATTACHMENT, 2000, -110)
     await robot.turn_left(98)
-    await robot.drive_backward(20)
+    await robot.drive_backward(20,speed = 100)
     await robot.drive_forward(28)
     await robot.turn_left(45)
     await robot.drive_forward(31)
     await robot.turn_left(30)
     motor.run_for_time(LEFT_ATTACHMENT, 1000, 110)
     await robot.drive_forward(70)
+    #await motor.run_for_time(LEFT_ATTACHMENT, 2000, 700)#added for seeds
+    #motor.run_for_time(LEFT_ATTACHMENT, 2000, 700)#added for seeds
     await robot.turn_left(30)
     await robot.drive_forward(40)
 
@@ -216,13 +220,7 @@ async def Trident_Jr(robot):
     await robot.drive_forward(23)
     #wait_4_button(button.LEFT)
     await motor.run_for_degrees(LEFT_ATTACHMENT, 45, 300)
-    await robot.drive_backward(10)
-    await motor.run_for_degrees(LEFT_ATTACHMENT,-60,300)
-    #wait_4_button(button.LEFT)
-    await robot.drive_backward(20)
-    await motor.run_for_degrees(LEFT_ATTACHMENT, 270, 300)
-    #wait_4_button(button.LEFT)
-    await robot.drive_forward(25)#24
+    await robot.drive_backward(5)
     await robot.turn_right (45)
     #wait_4_button(button.LEFT)
     await robot.drive_forward(10)
@@ -253,6 +251,11 @@ class Biofish:
     async def simple_drive_backward(self, distance, speed = SPEED):
         distance_in_degrees = int(distance * (360.0 / (self.wheel_circumference)))
         await motor_pair.move_for_degrees(self.motor_pair, -distance_in_degrees, 0, velocity = speed*10)
+
+    async def simple_drive_forward(self, distance, speed = SPEED):
+        distance_in_degrees = int(distance * (360.0 / (self.wheel_circumference)))
+        await motor_pair.move_for_degrees(self.motor_pair, distance_in_degrees, 0, velocity = speed*10)
+
 
     # drive_forward tells the robot to drive in a
     # straight line "distance" centimeters forwards.
